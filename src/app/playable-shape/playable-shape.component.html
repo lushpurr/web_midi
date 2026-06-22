@@ -1,0 +1,35 @@
+<button
+  type="button"
+  class="playable-shape"
+  [class.playable-shape--dragging]="dragging"
+  [style.width]="widthCss"
+  [style.height]="heightCss"
+  [style.--shape-accent]="toneColor"
+  [style.--shape-surface]="surfaceColor"
+  [style.--shape-glow]="glowColor"
+  [style.--shape-rotation]="rotationCss"
+  [style.--shape-scale]="scaleCss"
+  [style.--drag-x.px]="dragOffsetX"
+  [style.--drag-y.px]="dragOffsetY"
+  [attr.aria-label]="ariaLabel"
+  (pointerdown)="beginDrag($event)"
+  (pointerenter)="handlePointerEnter()"
+  (focus)="handlePointerEnter()"
+  (keydown.enter)="play()"
+  (keydown.space)="handleSpace($event); play()"
+>
+  <span class="playable-shape__meta">
+    <span class="playable-shape__label">{{ label }}</span>
+    <span class="playable-shape__note">Note {{ displayNote }}</span>
+  </span>
+
+  <svg class="playable-shape__svg" [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    @if (shapePaths.length > 0) {
+      @for (path of shapePaths; track $index) {
+        <path [attr.d]="path"></path>
+      }
+    } @else if (shapePath) {
+      <path [attr.d]="shapePath"></path>
+    }
+  </svg>
+</button>

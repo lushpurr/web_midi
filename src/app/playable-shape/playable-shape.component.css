@@ -1,0 +1,142 @@
+:host {
+  position: absolute;
+  display: block;
+  width: max-content;
+  height: max-content;
+}
+
+.playable-shape {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  align-items: end;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--shape-accent) 24%, rgba(15, 23, 42, 0.28));
+  border-radius: 46% 54% 43% 57% / 43% 39% 61% 57%;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.6), transparent 26%),
+    radial-gradient(circle at top, color-mix(in srgb, var(--shape-glow) 55%, transparent), transparent 56%),
+    linear-gradient(180deg, color-mix(in srgb, var(--shape-surface) 20%, #fff 80%), color-mix(in srgb, var(--shape-surface) 8%, #f8fafc 92%));
+  box-shadow:
+    0 16px 0 rgba(15, 23, 42, 0.16),
+    0 28px 44px rgba(2, 6, 23, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -10px 26px rgba(15, 23, 42, 0.1);
+  color: var(--shape-accent);
+  cursor: grab;
+  text-align: left;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  aspect-ratio: calc(var(--shape-width, 220) / var(--shape-height, 160));
+  transform:
+    translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0)
+    rotate(var(--shape-rotation, -1deg))
+    scale(var(--shape-scale, 1));
+}
+
+.playable-shape::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.38), transparent 38%),
+    radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.25), transparent 18%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06) 0,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 8px
+    );
+  content: '';
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+
+.playable-shape::after {
+  position: absolute;
+  inset: 0.25rem;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 40%);
+  content: '';
+  pointer-events: none;
+}
+
+.playable-shape--dragging {
+  cursor: grabbing;
+  transform:
+    translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0)
+    rotate(calc(var(--shape-rotation, -1deg) + 1.5deg))
+    scale(calc(var(--shape-scale, 1) * 1.015));
+}
+
+.playable-shape:hover,
+.playable-shape:focus-visible {
+  transform:
+    translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0)
+    rotate(0deg)
+    scale(calc(var(--shape-scale, 1) * 1.012));
+  border-color: color-mix(in srgb, var(--shape-accent) 55%, white 10%);
+  box-shadow:
+    0 18px 0 rgba(15, 23, 42, 0.16),
+    0 30px 52px rgba(2, 6, 23, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -10px 26px rgba(15, 23, 42, 0.1);
+  outline: none;
+}
+
+.playable-shape__svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  fill: color-mix(in srgb, var(--shape-accent) 22%, #fff 78%);
+  stroke: color-mix(in srgb, var(--shape-accent) 62%, rgba(15, 23, 42, 0.38));
+  stroke-width: 1.6;
+  filter:
+    drop-shadow(0 10px 0 rgba(15, 23, 42, 0.18))
+    drop-shadow(0 18px 26px rgba(2, 6, 23, 0.24))
+    drop-shadow(0 0 18px var(--shape-glow));
+  opacity: 0.98;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.playable-shape:hover .playable-shape__svg,
+.playable-shape:focus-visible .playable-shape__svg {
+  transform: scale(1.02) rotate(0.5deg);
+  filter:
+    drop-shadow(0 12px 0 rgba(15, 23, 42, 0.18))
+    drop-shadow(0 20px 30px rgba(2, 6, 23, 0.26))
+    drop-shadow(0 0 24px var(--shape-glow));
+}
+
+.playable-shape__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.playable-shape__label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.playable-shape__note {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
